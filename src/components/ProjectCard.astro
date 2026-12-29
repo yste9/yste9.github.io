@@ -1,0 +1,37 @@
+---
+import type { Project } from '../data/projects';
+import { url } from '../lib/url';
+import Visual from './Visual.astro';
+
+interface Props { project: Project }
+const { project: p } = Astro.props;
+const href = url(`projets/${p.slug}/`);
+const withCoauthor = p.authors.length > 1;
+---
+<article
+  class:list={['card', { 'card--featured': p.featured, 'card--compact': p.compact }]}
+  data-project={p.slug}
+  aria-labelledby={`titre-${p.slug}`}
+>
+  <div class="card-body">
+    <p class="card-kicker">
+      <span class="tag tag--status">{p.status}</span>
+      {p.featured && <span class="tag tag--main">Projet principal</span>}
+      <span class="card-meta">
+        {p.period}{withCoauthor ? ` · avec ${p.authors.filter((a) => !a.startsWith('Yannick')).join(', ')}` : ''}
+      </span>
+    </p>
+    <h4 class="card-title" id={`titre-${p.slug}`}><a href={href} class="card-link-main">{p.title}</a></h4>
+    <p class="card-question">{p.question}</p>
+    <p class="card-result"><span class="card-label">Résultat</span>{p.cardResult}</p>
+    <ul class="chips" aria-label="Outils">
+      {p.tools.map((t) => <li>{t}</li>)}
+    </ul>
+    <p class="card-actions">
+      <a class="btn btn--text" href={href} aria-label={`${p.cta} : ${p.title}`}>{p.cta} <span aria-hidden="true">→</span></a>
+    </p>
+  </div>
+  <div class="card-visual reveal">
+    <Visual visual={p.cardVisual} compact />
+  </div>
+</article>

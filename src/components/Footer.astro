@@ -1,0 +1,15 @@
+---
+import { profile, contacts } from '../data/profile';
+---
+<footer class="site-footer">
+  <div class="container footer-inner">
+    <p class="footer-name">{profile.fullName}</p>
+    <p class="footer-line">{profile.positioning}</p>
+    <ul class="footer-links">
+      <li><a href={contacts.github} rel="noopener">GitHub</a></li>
+      <li><a href={contacts.linkedin} rel="noopener">LinkedIn</a></li>
+      <li><a href={`mailto:${contacts.email}`}>E-mail</a></li>
+    </ul>
+    <p class="footer-fine">© 2026 {profile.fullName}. Site statique, aucune donnée collectée.</p>
+  </div>
+</footer>

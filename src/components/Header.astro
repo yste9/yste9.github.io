@@ -1,0 +1,30 @@
+---
+import { profile } from '../data/profile';
+import { url } from '../lib/url';
+
+const links = [
+  { href: url('#projets'), label: 'Projets', id: 'projets' },
+  { href: url('#experience'), label: 'Expérience', id: 'experience' },
+  { href: url('#formation'), label: 'Formation', id: 'formation' },
+  { href: url('#contact'), label: 'Contact', id: 'contact' },
+];
+---
+<header class="site-header" data-header>
+  <div class="container header-inner">
+    <a class="brand" href={url()} aria-label={`${profile.shortName}, accueil`}>
+      <span class="brand-mark" aria-hidden="true">{profile.initials}</span>
+      <span class="brand-name">{profile.shortName}</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="nav-principale" data-menu-toggle>
+      <span class="menu-toggle-label">Menu</span>
+      <span class="menu-toggle-icon" aria-hidden="true"><span></span><span></span></span>
+    </button>
+    <nav id="nav-principale" class="site-nav" aria-label="Navigation principale" data-nav>
+      <ul>
+        {links.map((l) => (
+          <li><a href={l.href} data-nav-link={l.id}>{l.label}</a></li>
+        ))}
+      </ul>
+    </nav>
+  </div>
+</header>

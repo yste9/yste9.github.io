@@ -1,0 +1,172 @@
+---
+import Base from '../layouts/Base.astro';
+import HeroChart from '../components/HeroChart.astro';
+import ProjectCard from '../components/ProjectCard.astro';
+import { profile, contacts, experiences, education, skillGroups, tools, languages } from '../data/profile';
+import { activeDomains, sortedProjects } from '../data/projects';
+import { url } from '../lib/url';
+
+const description =
+  'Portfolio de Yannick Stéphane Assi, Data Science & AI Engineering, études de classification, vision par ordinateur, optimisation et simulation, avec résultats et limites.';
+---
+<Base title="Yannick Stéphane Assi · Data Science & AI Engineering" description={description}>
+  <section class="hero" aria-labelledby="titre-hero">
+    <div class="container hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow">{profile.positioning}</p>
+        <h1 id="titre-hero">{profile.fullName}</h1>
+        <p class="lede">{profile.intro}</p>
+        <p class="actions">
+          <a class="btn btn--primary" href="#projets">Voir mes projets <span aria-hidden="true">↓</span></a>
+          <a class="btn btn--secondary" href="#contact">Me contacter</a>
+        </p>
+        <dl class="hero-facts">
+          <div><dt>En poste</dt><dd>Alternance chez Arkéa Capital, Brest</dd></div>
+          <div><dt>Formation</dt><dd>Master MIASHS, UCO Angers · juin 2027</dd></div>
+        </dl>
+      </div>
+      <HeroChart />
+    </div>
+  </section>
+
+  <section id="projets" class="section" aria-labelledby="titre-projets">
+    <div class="container">
+      <header class="section-head reveal">
+        <p class="section-num">Projets</p>
+        <h2 id="titre-projets">Six réalisations, leurs résultats et leurs limites</h2>
+        <p class="section-intro">
+          Chaque fiche part d’une question, donne un résultat replacé dans son contexte et nomme ce qu’il ne prouve pas.
+        </p>
+      </header>
+
+      <div class="filters" role="group" aria-label="Filtrer les projets par domaine" data-filters hidden>
+        <button type="button" class="filter is-active" aria-pressed="true" data-filter="all">Tous</button>
+        {activeDomains.map((d) => (
+          <button type="button" class="filter" aria-pressed="false" data-filter={d.id}>{d.label}</button>
+        ))}
+      </div>
+      <p class="visually-hidden" role="status" aria-live="polite" data-filter-status></p>
+
+      {activeDomains.map((d) => {
+        const list = sortedProjects.filter((p) => p.domain === d.id);
+        return (
+          <section class="domain" data-domain={d.id} aria-labelledby={`dom-${d.id}`}>
+            <h3 class="domain-title reveal" id={`dom-${d.id}`}>
+              <span class="domain-num">{d.number}</span>
+              <span>{d.label}</span>
+            </h3>
+            <div class="cards">
+              {list.map((p) => <ProjectCard project={p} />)}
+            </div>
+          </section>
+        );
+      })}
+    </div>
+  </section>
+
+  <section id="experience" class="section section--surface" aria-labelledby="titre-experience">
+    <div class="container">
+      <header class="section-head reveal">
+        <p class="section-num">Expérience</p>
+        <h2 id="titre-experience">Fiabiliser et automatiser les données financières</h2>
+      </header>
+      <ol class="timeline">
+        {experiences.map((e) => (
+          <li class="timeline-item reveal">
+            <div class="timeline-meta">
+              <p class="timeline-period">{e.period}</p>
+              <p class="timeline-place">{e.place}</p>
+              {e.status && <p class="tag tag--status">{e.status}</p>}
+            </div>
+            <div class="timeline-body">
+              <h3>{e.role}</h3>
+              <p class="timeline-org">{e.org}{e.orgNote ? ` · ${e.orgNote}` : ''}</p>
+              <ul class="achievements">
+                {e.achievements.map((a) => (
+                  <li>
+                    <h4>{a.title}</h4>
+                    <p>{a.text}</p>
+                    {a.tools && <ul class="chips">{a.tools.map((t) => <li>{t}</li>)}</ul>}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </li>
+        ))}
+      </ol>
+
+      <div class="skills reveal">
+        <h3 class="skills-title">Compétences, reliées à leurs preuves</h3>
+        <div class="skills-grid">
+          {skillGroups.map((s) => (
+            <article class="skill">
+              <h4>{s.name}</h4>
+              <p>{s.description}</p>
+              <ul class="evidence">
+                {s.evidence.map((e) => (
+                  <li><a href={url(e.href)}>{e.label}</a></li>
+                ))}
+              </ul>
+            </article>
+          ))}
+        </div>
+        <p class="tools-line">
+          <span class="card-label">Outils cités sur le CV</span>
+        </p>
+        <ul class="chips chips--lg">
+          {tools.map((t) => <li>{t}</li>)}
+          {languages.map((l) => <li>{l.name} · {l.level}</li>)}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="formation" class="section" aria-labelledby="titre-formation">
+    <div class="container">
+      <header class="section-head reveal">
+        <p class="section-num">Formation</p>
+        <h2 id="titre-formation">Finance, mathématiques appliquées et data science</h2>
+      </header>
+      <ol class="timeline">
+        {education.map((e) => (
+          <li class="timeline-item reveal">
+            <div class="timeline-meta">
+              <p class="timeline-period">{e.period}</p>
+              {e.note && <p class="tag tag--status">{e.note}</p>}
+            </div>
+            <div class="timeline-body">
+              <h3>{e.title}</h3>
+              <p class="timeline-org">{e.school}</p>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <section id="contact" class="section section--surface contact" aria-labelledby="titre-contact">
+    <div class="container contact-grid">
+      <header class="reveal">
+        <p class="section-num">Contact</p>
+        <h2 id="titre-contact">Échangeons sur la Data Science et l’AI Engineering</h2>
+        <p class="section-intro">
+          Je réponds volontiers aux questions sur les études ci-dessus : méthode, données, limites.
+        </p>
+      </header>
+      <ul class="contact-list reveal">
+        <li>
+          <span class="card-label">E-mail</span>
+          <a href={`mailto:${contacts.email}`}>{contacts.email}</a>
+        </li>
+        <li>
+          <span class="card-label">LinkedIn</span>
+          <a href={contacts.linkedin} rel="noopener">linkedin.com/in/yannick-assi</a>
+        </li>
+        <li>
+          <span class="card-label">GitHub</span>
+          <a href={contacts.github} rel="noopener">github.com/yste9</a>
+        </li>
+      </ul>
+    </div>
+  </section>
+</Base>

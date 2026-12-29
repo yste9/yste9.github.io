@@ -1,0 +1,104 @@
+---
+/**
+ * Rend les visuels des projets en HTML accessible : les valeurs sont toujours écrites,
+ * les couleurs sont doublées d'une légende, les barres sont décoratives (aria-hidden).
+ */
+import type { Visual } from '../data/projects';
+import { url } from '../lib/url';
+
+interface Props {
+  visual: Visual;
+  caption?: string;
+  compact?: boolean;
+}
+const { visual, caption, compact = false } = Astro.props;
+const pct = (value: number, max: number) => `${Math.max(0, Math.min(100, (value / max) * 100)).toFixed(2)}%`;
+---
+<figure class:list={['visual', `visual--${visual.kind}`, { 'visual--compact': compact }]}>
+  <p class="visual-title">{visual.title}</p>
+
+  {visual.kind === 'bars' && (
+    <>
+      <ul class="legend" aria-label="Légende">
+        {visual.legend.map((l) => (
+          <li><span class={`swatch s-${l.series}`} aria-hidden="true"></span>{l.label}</li>
+        ))}
+      </ul>
+      {visual.groups.map((g, gi) => (
+        <div class="bar-group" role="group" aria-label={g.title}>
+          <p class="bar-group-title">{g.title}</p>
+          {g.bars.map((b) => (
+            <div class="bar-row">
+              <span class="bar-label">{b.label}</span>
+              <div class="bar-track" aria-hidden="true">
+                <span class={`bar-fill s-${b.series}`} style={`--w:${pct(b.value, g.max)}`}></span>
+              </div>
+              <span class="bar-value">{b.text}</span>
+            </div>
+          ))}
+          {(!visual.sharedAxis || gi === visual.groups.length - 1) && (<div class="bar-axis" aria-hidden="true">
+            <div class="bar-axis-scale">{g.axis.map((a) => <span>{a}</span>)}</div>
+          </div>)}
+        </div>
+      ))}
+      {visual.footnote && <p class="visual-note">{visual.footnote}</p>}
+    </>
+  )}
+
+  {visual.kind === 'split' && (
+    <>
+      <p class="split-total">{visual.total}</p>
+      <div class="split-bar" aria-hidden="true">
+        {visual.segments.map((s) => (
+          <span class={`split-seg s-${s.series}`} style={`--w:${s.value}%`}></span>
+        ))}
+      </div>
+      <ul class="legend legend--values">
+        {visual.segments.map((s) => (
+          <li>
+            <span class={`swatch s-${s.series}`} aria-hidden="true"></span>
+            <span>{s.label}</span>
+            <strong>{s.text}</strong>
+          </li>
+        ))}
+      </ul>
+      {visual.footnote && <p class="visual-note">{visual.footnote}</p>}
+    </>
+  )}
+
+  {visual.kind === 'flow' && (
+    <ol class="flow">
+      {visual.steps.map((s) => (
+        <li><strong>{s.label}</strong><span>{s.detail}</span></li>
+      ))}
+    </ol>
+  )}
+
+  {visual.kind === 'expressions' && (
+    <ul class="expr-list">
+      {visual.items.map((i) => (
+        <li>
+          <code>{i.expr}</code>
+          <span class="expr-eq" aria-hidden="true">→</span>
+          <span class="visually-hidden"> donne </span>
+          <strong>{i.result}</strong>
+          <small>{i.note}</small>
+        </li>
+      ))}
+    </ul>
+  )}
+
+  {visual.kind === 'image' && (
+    <img
+      class:list={['visual-img', { pixelated: visual.pixelated }]}
+      src={url(visual.src)}
+      alt={visual.alt}
+      width={visual.width}
+      height={visual.height}
+      loading="lazy"
+      decoding="async"
+    />
+  )}
+
+  {caption && <figcaption class="visual-caption">{caption}</figcaption>}
+</figure>

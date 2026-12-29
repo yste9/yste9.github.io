@@ -1,0 +1,126 @@
+---
+import type { GetStaticPaths } from 'astro';
+import Base from '../../layouts/Base.astro';
+import Visual from '../../components/Visual.astro';
+import { sortedProjects, domainOf } from '../../data/projects';
+import type { Project } from '../../data/projects';
+import { url } from '../../lib/url';
+
+export const getStaticPaths = (() =>
+  sortedProjects.map((project, i) => ({
+    params: { slug: project.slug },
+    props: { project, prev: sortedProjects[i - 1] ?? null, next: sortedProjects[i + 1] ?? null },
+  }))) satisfies GetStaticPaths;
+
+interface Props { project: Project; prev: Project | null; next: Project | null }
+const { project: p, prev, next } = Astro.props;
+const domain = domainOf(p);
+const authors = p.authors.join(' et ');
+const linkLabel: Record<string, string> = { code: 'Code', repo: 'Dépôt', report: 'Rapport', demo: 'Démo' };
+---
+<Base title={p.seo.title} description={p.seo.description}>
+  <article class="project">
+    <header class="project-head">
+      <div class="container">
+        <a class="back-link" href={url('#projets')}><span aria-hidden="true">←</span> Retour aux projets</a>
+        <p class="eyebrow">
+          {domain.number} · {domain.label}
+          <span class="tag tag--status">{p.status}</span>
+        </p>
+        <h1>{p.title}</h1>
+        <p class="lede">{p.question}</p>
+        <ul class="summary-list" aria-label="En bref">
+          {p.summary.map((s) => <li>{s}</li>)}
+        </ul>
+      </div>
+    </header>
+
+    <div class="container project-layout">
+      <div class="project-main">
+        <section aria-labelledby="h-contexte">
+          <h2 id="h-contexte">Contexte</h2>
+          {p.context.map((t) => <p>{t}</p>)}
+        </section>
+
+        <section aria-labelledby="h-donnees">
+          <h2 id="h-donnees">Données</h2>
+          <ul>{p.data.map((t) => <li>{t}</li>)}</ul>
+        </section>
+
+        <section aria-labelledby="h-demarche">
+          <h2 id="h-demarche">Démarche</h2>
+          <ol>{p.method.map((t) => <li>{t}</li>)}</ol>
+        </section>
+
+        <section aria-labelledby="h-contribution">
+          <h2 id="h-contribution">Contribution attestée</h2>
+          <p>{p.contribution}</p>
+        </section>
+
+        <section aria-labelledby="h-visuel" class="project-visual reveal">
+          <h2 id="h-visuel">Visuel</h2>
+          <Visual visual={p.detailVisual} caption={p.visualCaption} />
+          {p.tables?.map((t) => (
+            <div class="table-wrap" role="region" aria-label={t.caption} tabindex="0">
+              <table>
+                <caption>{t.caption}</caption>
+                <thead><tr>{t.head.map((h) => <th scope="col">{h}</th>)}</tr></thead>
+                <tbody>
+                  {t.rows.map((r) => (
+                    <tr>{r.map((c, i) => (i === 0 ? <th scope="row">{c}</th> : <td>{c}</td>))}</tr>
+                  ))}
+                </tbody>
+              </table>
+              {t.note && <p class="table-note">{t.note}</p>}
+            </div>
+          ))}
+        </section>
+
+        <section aria-labelledby="h-resultat">
+          <h2 id="h-resultat">Résultat</h2>
+          {p.result.map((t) => <p>{t}</p>)}
+        </section>
+
+        <section aria-labelledby="h-limite" class="limit">
+          <h2 id="h-limite">{p.limits.length > 1 ? 'Limites' : 'Limite'}</h2>
+          <ul>{p.limits.map((t) => <li>{t}</li>)}</ul>
+        </section>
+
+        <section aria-labelledby="h-source">
+          <h2 id="h-source">Source</h2>
+          <p>Les chiffres de cette fiche proviennent des documents publiés dans le dépôt GitHub du projet.</p>
+          <p class="actions">
+            {p.links.map((l, i) => (
+              <a class:list={['btn', i === 0 ? 'btn--primary' : 'btn--secondary']} href={l.href} rel="noopener">
+                {l.label} <span aria-hidden="true">↗</span><span class="visually-hidden"> (nouvel onglet : {linkLabel[l.kind]})</span>
+              </a>
+            ))}
+          </p>
+        </section>
+      </div>
+
+      <aside class="project-aside" aria-label="Fiche d’identité du projet">
+        <dl>
+          <div><dt>{p.authors.length > 1 ? 'Auteurs' : 'Auteur'}</dt><dd>{authors}</dd></div>
+          <div><dt>Cadre</dt><dd>{p.setting}</dd></div>
+          <div><dt>Période</dt><dd>{p.period}</dd></div>
+          <div><dt>Outils</dt><dd><ul class="chips">{p.tools.map((t) => <li>{t}</li>)}</ul></dd></div>
+        </dl>
+      </aside>
+    </div>
+
+    <nav class="project-nav container" aria-label="Autres projets">
+      {prev ? (
+        <a class="project-nav-link" href={url(`projets/${prev.slug}/`)} rel="prev">
+          <span class="card-label">← Précédent</span>{prev.title}
+        </a>
+      ) : <span></span>}
+      <a class="btn btn--secondary project-nav-back" href={url('#projets')}>Retour à la liste des projets</a>
+      {next ? (
+        <a class="project-nav-link project-nav-link--next" href={url(`projets/${next.slug}/`)} rel="next">
+          <span class="card-label">Suivant →</span>{next.title}
+        </a>
+      ) : <span></span>}
+    </nav>
+  </article>
+</Base>

@@ -1,0 +1,36 @@
+---
+import { sortedProjects } from '../data/projects';
+import { url } from '../lib/url';
+import Visual from './Visual.astro';
+import type { Visual as V } from '../data/projects';
+
+const p = sortedProjects[0];
+const detail = p.detailVisual;
+if (detail.kind !== 'bars') throw new Error('Le comparatif du hero attend un visuel en barres.');
+const pick = (title: string) => {
+  const g = detail.groups.find((x) => x.title.startsWith(title));
+  if (!g) throw new Error(`Groupe introuvable : ${title}`);
+  return g;
+};
+const visual: V = {
+  kind: 'bars',
+  title: 'Deux modèles, deux façons d’avoir « raison »',
+  legend: [
+    { series: 'a', label: 'Sessions bien classées' },
+    { series: 'b', label: 'Acheteurs détectés' },
+  ],
+  sharedAxis: true,
+  groups: [{ ...pick('Arbre de décision'), title: 'Arbre de décision (modèle retenu)' }, pick('QDA')],
+  footnote: 'Même échelle de 0 à 100 %. Environ 15 % des sessions sont des achats.',
+};
+---
+<aside class="hero-chart" aria-labelledby="hero-chart-title">
+  <p class="hero-chart-eyebrow" id="hero-chart-title">Étude e-commerce · classification sous R</p>
+  <div class="reveal">
+    <Visual visual={visual} />
+  </div>
+  <p class="hero-chart-legend">
+    <span>Un modèle à 90 % d’exactitude ne détecte que ≈ 51 % des acheteurs.</span>
+    <a href={url(`projets/${p.slug}/`)}>Lire l’étude <span aria-hidden="true">→</span></a>
+  </p>
+</aside>

@@ -1,0 +1,17 @@
+---
+import Base from '../layouts/Base.astro';
+import { url } from '../lib/url';
+---
+<Base title="Page introuvable" description="Cette page n’existe pas. Retour au portfolio de Yannick Stéphane Assi." noindex>
+  <section class="section">
+    <div class="container narrow">
+      <p class="eyebrow">Erreur 404</p>
+      <h1>Page introuvable</h1>
+      <p class="lede">L’adresse demandée n’existe pas ou a changé.</p>
+      <p class="actions">
+        <a class="btn btn--primary" href={url()}>Retour à l’accueil</a>
+        <a class="btn btn--secondary" href={url('#projets')}>Voir les projets</a>
+      </p>
+    </div>
+  </section>
+</Base>
