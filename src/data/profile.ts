@@ -84,11 +84,19 @@ export const education: Education[] = [
     title: 'Master Finance et Gestion de Patrimoine',
     school: 'Brest Business School, Brest',
     period: 'Septembre 2022 – Juin 2025',
+    note: 'Diplôme obtenu',
   },
   {
     title: 'Licence MIASHS · Parcours Mathématiques-Économie',
     school: 'Université de Bretagne Occidentale, Brest',
     period: 'Septembre 2021 – Juin 2022',
+    note: 'Diplôme obtenu',
+  },
+  {
+    title: 'Licence Mathématiques-Informatique · Spécialité Actuariat',
+    school: 'Université Félix Houphouët-Boigny · UFR Mathématique-Informatique, Abidjan (Côte d’Ivoire)',
+    period: 'Septembre 2017 – Juillet 2020',
+    note: 'Diplôme obtenu',
   },
 ];
 
