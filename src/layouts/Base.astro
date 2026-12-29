@@ -15,7 +15,9 @@ interface Props {
 }
 const { title, description, bare = false, noindex = false } = Astro.props;
 const fullTitle = title.includes('Yannick') ? title : `${title} · Yannick Stéphane Assi`;
-const ogImage = url('og.png');
+// Les aperçus de partage (LinkedIn, etc.) exigent des URL absolues. Le nom du fichier change quand le visuel change (cache des plateformes).
+const ogImage = new URL(url('og-v2.png'), Astro.site ?? Astro.url).href;
+const pageUrl = new URL(Astro.url.pathname, Astro.site ?? Astro.url).href;
 ---
 <!doctype html>
 <html lang="fr">
@@ -31,9 +33,13 @@ const ogImage = url('og.png');
     <meta property="og:locale" content="fr_FR" />
     <meta property="og:title" content={fullTitle} />
     <meta property="og:description" content={description} />
+    <meta property="og:url" content={pageUrl} />
     <meta property="og:image" content={ogImage} />
-    <meta property="og:image:alt" content="Yannick Stéphane Assi, Data Science et AI Engineering : comparatif de classification et mots-clés du portfolio." />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Yannick Stéphane Assi, Data Science et AI Engineering : portfolio d’études avec le comparatif ≈ 90 % de sessions bien classées contre ≈ 51 % d’acheteurs détectés." />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content={ogImage} />
     <script is:inline>document.documentElement.classList.add('js');</script>
   </head>
   <body>

@@ -18,7 +18,7 @@ npm run dev            # serveur local : http://localhost:4321
 npm run check          # vérification des types (astro check)
 npm run build          # vérification + compilation de production dans dist/
 npm run preview        # sert dist/ pour tester la version compilée
-npm run og             # régénère public/og.png (aperçu de partage)
+npm run og             # régénère public/og-v2.png (aperçu de partage)
 npm run verify         # tests automatisés de rendu (serveur lancé) : 360 / 768 / 1440 px
 npm run shots          # captures d'aperçu dans verification/previews/
 ```

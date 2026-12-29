@@ -1,5 +1,5 @@
-// Génère public/og.png (aperçu de partage 1200×630) à partir d'un SVG original.
-// Usage : npm run og            -> écrit public/og.png
+// Génère public/og-v2.png (aperçu de partage 1200×630) à partir d'un SVG original.
+// Usage : npm run og            -> écrit public/og-v2.png
 //         node scripts/make-og.mjs verification/og-proposition.png   -> écrit ailleurs
 // Les plateformes recadrent et réduisent l'image : texte gros, contenu dans la zone centrale.
 import sharp from 'sharp';
@@ -36,7 +36,7 @@ const svg = `
   </g>
 </svg>`;
 
-const out = process.argv[2] ? resolve(process.argv[2]) : new URL('../public/og.png', import.meta.url);
+const out = process.argv[2] ? resolve(process.argv[2]) : new URL('../public/og-v2.png', import.meta.url);
 const png = await sharp(Buffer.from(svg)).png({ compressionLevel: 9 }).toBuffer();
 await writeFile(out, png);
 console.log(`image écrite (${png.length} octets)`);
