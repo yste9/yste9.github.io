@@ -81,8 +81,8 @@ export interface Project {
   slug: string;
   order: number;
   domain: DomainId;
-  /** « Étude » pour un travail universitaire abouti, « Projet » sinon. */
-  status: 'Étude' | 'Projet';
+  /** Libellé affiché sur la carte : « Projet » pour toutes les réalisations. */
+  status: 'Projet';
   featured?: boolean;
   compact?: boolean;
   title: string;
@@ -92,7 +92,7 @@ export interface Project {
   authors: string[];
   period: string;
   setting: string;
-  cta: 'Explorer l’étude' | 'Voir le projet';
+  cta: 'Explorer le projet' | 'Voir le projet';
   summary: [string, string, string];
   context: string[];
   data: string[];
@@ -116,7 +116,7 @@ export const projects: Project[] = [
     slug: 'intention-achat-ecommerce',
     order: 1,
     domain: 'data-science',
-    status: 'Étude',
+    status: 'Projet',
     featured: true,
     title: 'Prédire l’intention d’achat en ligne',
     question: 'Un modèle qui classe correctement 90 % des sessions sait-il reconnaître les acheteurs ?',
@@ -126,7 +126,7 @@ export const projects: Project[] = [
     authors: ['Yannick Stéphane Assi', 'Guillaume COULON'],
     period: 'Février 2026',
     setting: 'Master MIASHS · Université Catholique de l’Ouest · encadrement : Nisrine Doumiati Jrad',
-    cta: 'Explorer l’étude',
+    cta: 'Explorer le projet',
     summary: [
       'Six méthodes de classification comparées pour prédire si une session e-commerce aboutit à un achat.',
       'Environ 15 % des sessions sont des achats : l’exactitude globale masque donc la détection des acheteurs.',
@@ -148,7 +148,7 @@ export const projects: Project[] = [
       'Critères : exactitude globale, détection des non-acheteurs, détection des acheteurs, généralisation, interprétabilité.',
     ],
     contribution:
-      'Étude réalisée à deux par Yannick Stéphane Assi et Guillaume COULON. Le partage précis des tâches n’étant pas documenté, nous présentons le travail comme un travail commun : nous avons préparé les données, comparé les modèles et rédigé l’analyse.',
+      'Projet réalisé à deux par Yannick Stéphane Assi et Guillaume COULON. Le partage précis des tâches n’étant pas documenté, nous présentons le travail comme un travail commun : nous avons préparé les données, comparé les modèles et rédigé l’analyse.',
     cardVisual: {
       kind: 'split',
       title: 'Une base déséquilibrée',
@@ -216,7 +216,7 @@ export const projects: Project[] = [
     ],
     limits: [
       'La disponibilité de PageValues au moment où la prédiction serait faite reste à vérifier : si elle n’est connue qu’en fin de session, le modèle ne pourrait pas servir à anticiper un achat.',
-      'Le déséquilibre des classes n’est pas traité (pas de rééquilibrage, hyperparamètres peu optimisés). Précision, rappel et F1 ne sont pas calculés dans l’étude.',
+      'Le déséquilibre des classes n’est pas traité (pas de rééquilibrage, hyperparamètres peu optimisés). Précision, rappel et F1 ne sont pas calculés dans le projet.',
       'Le mauvais résultat du réseau de neurones concerne notre implémentation sous R, pas la méthode en général.',
     ],
     links: [
@@ -234,16 +234,16 @@ export const projects: Project[] = [
     slug: 'risque-defaut-credit',
     order: 2,
     domain: 'data-science',
-    status: 'Étude',
+    status: 'Projet',
     title: 'Estimer le risque de défaut de crédit',
     question: 'Peut-on estimer le risque de défaut d’un dossier à partir du profil de l’emprunteur et de son prêt ?',
     cardResult:
-      'Sur 6 516 dossiers de test, l’étude rapporte ≈ 86 % de classifications correctes avec un réseau de neurones 10-4-1. Le taux de détection des défauts n’est pas rapporté.',
+      'Sur 6 516 dossiers de test, le projet rapporte ≈ 86 % de classifications correctes avec un réseau de neurones 10-4-1. Le taux de détection des défauts n’est pas rapporté.',
     tools: ['Excel', 'JNNET', 'Réseau de neurones'],
     authors: ['Yannick Stéphane Assi'],
     period: 'Février 2026',
     setting: 'Master MIASHS · cours Data Management & Data Mining',
-    cta: 'Explorer l’étude',
+    cta: 'Explorer le projet',
     summary: [
       'Un réseau de neurones multi-perceptron classe des dossiers de prêt en « défaut » ou « non-défaut ».',
       'Environ 86 % des 6 516 dossiers de test sont correctement classés au seuil utilisé.',
@@ -264,7 +264,7 @@ export const projects: Project[] = [
       'Évaluation sur les dossiers de test, avec une courbe ROC présentée dans le rapport.',
     ],
     contribution:
-      'Étude individuelle de Yannick Stéphane Assi, dans le cadre du cours Data Management & Data Mining : préparation des données sous Excel, paramétrage et entraînement du réseau avec JNNET, évaluation et rapport.',
+      'Projet individuel de Yannick Stéphane Assi, dans le cadre du cours Data Management & Data Mining : préparation des données sous Excel, paramétrage et entraînement du réseau avec JNNET, évaluation et rapport.',
     cardVisual: {
       kind: 'flow',
       title: 'De la donnée à la décision',
@@ -287,7 +287,7 @@ export const projects: Project[] = [
     },
     visualCaption: 'Répartition des dossiers : le modèle est évalué uniquement sur des dossiers qu’il n’a pas vus à l’entraînement.',
     result: [
-      'Environ 86 % des dossiers de test sont correctement classés, au seuil utilisé dans l’étude (non précisé dans la présentation).',
+      'Environ 86 % des dossiers de test sont correctement classés, au seuil utilisé dans le projet (non précisé dans la présentation).',
       'Pour juger l’utilité du modèle, le rappel des défauts est nécessaire : si les défauts sont minoritaires, un modèle qui prédirait presque toujours « pas de défaut » obtiendrait déjà une bonne exactitude sans repérer un seul emprunteur risqué. Aucun taux de détection des défauts n’est déduit ici de l’exactitude seule.',
     ],
     limits: [
@@ -311,7 +311,7 @@ export const projects: Project[] = [
     slug: 'segmentation-visage-unet',
     order: 3,
     domain: 'ai-engineering',
-    status: 'Étude',
+    status: 'Projet',
     title: 'Segmenter un visage pixel par pixel avec U-Net',
     question: 'Un U-Net entraîné sur 20 images peut-il attribuer l’une des neuf classes du visage à chaque pixel ?',
     cardResult:
@@ -320,7 +320,7 @@ export const projects: Project[] = [
     authors: ['Yannick Stéphane Assi'],
     period: 'Mars 2026',
     setting: 'Master MIASHS · Université Catholique de l’Ouest',
-    cta: 'Explorer l’étude',
+    cta: 'Explorer le projet',
     summary: [
       'Un réseau U-Net attribue une classe à chaque pixel d’un visage, parmi neuf : arrière-plan, cheveux, visage, sourcils, yeux, nez, bouche.',
       'Deux versions sont comparées : la précision par pixel passe de 70,35 % à 90,88 % sur le jeu de test.',
@@ -415,16 +415,16 @@ export const projects: Project[] = [
     slug: 'flotte-vehicules-autonomes',
     order: 4,
     domain: 'optimisation',
-    status: 'Étude',
+    status: 'Projet',
     title: 'Planifier les courses d’une flotte de véhicules autonomes',
     question: 'Comment affecter et ordonnancer des courses pré-réservées entre des véhicules pour maximiser un score sous contraintes horaires ?',
     cardResult:
       'Sur la deuxième instance (10 000 courses), le score passe de 4 692 863 à 5 946 305 (≈ +26,71 %) et le nombre de courses retenues de 845 à 1 704.',
     tools: ['PLNE', 'Heuristiques gloutonnes', 'LNS'],
     authors: ['Yannick Stéphane Assi', 'Hoang Viet Vu'],
-    period: 'Année universitaire 2025–2026',
+    period: 'Juin 2026',
     setting: 'Master MIASHS · Université Catholique de l’Ouest',
-    cta: 'Explorer l’étude',
+    cta: 'Explorer le projet',
     summary: [
       'Des courses pré-réservées sur une grille de ville doivent être réparties entre des véhicules, avec des fenêtres horaires à respecter.',
       'Sur l’instance de 10 000 courses, une phase d’amélioration fait passer le score de 4 692 863 à 5 946 305.',
@@ -444,7 +444,7 @@ export const projects: Project[] = [
       'Phase 3 : solution initiale par glouton multi-départs, puis amélioration par Large Neighborhood Search (retirer une partie des courses, puis les réinsérer). La méthode du benchmark diffère donc du recuit simulé de la phase 2.',
     ],
     contribution:
-      'Étude réalisée à deux par Yannick Stéphane Assi et Hoang Viet Vu. Le partage des tâches n’est pas détaillé : nous avons formalisé le problème, conçu les heuristiques et mené les tests.',
+      'Projet réalisé à deux par Yannick Stéphane Assi et Hoang Viet Vu. Le partage des tâches n’est pas détaillé : nous avons formalisé le problème, conçu les heuristiques et mené les tests.',
     cardVisual: {
       kind: 'bars',
       title: 'Deux indicateurs, deux échelles',
@@ -548,7 +548,7 @@ export const projects: Project[] = [
       'Dans le modèle « Predators !!! », sur 100 tours et trois graines, le troupeau compte 70 à 75 moutons avec dix prédateurs, contre 80 à 83 sans prédateur.',
     tools: ['NetLogo 7', 'Simulation multi-agents'],
     authors: ['Yannick Stéphane Assi'],
-    period: 'Master 2 MIASHS',
+    period: 'Octobre 2026',
     setting: 'Cours de Pierre Chauvet · collection de dix modèles NetLogo',
     cta: 'Voir le projet',
     summary: [

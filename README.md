@@ -38,7 +38,7 @@ npm run shots          # captures d'aperçu dans verification/previews/
 | `src/styles/global.css` | Variables de couleur, typographie, composants, impression |
 | `public/` | Favicon, aperçu de partage, aperçu NetLogo |
 
-## Ajouter une étude
+## Ajouter un projet
 
 1. Ouvrir `src/data/projects.ts` et dupliquer une entrée du tableau `projects`.
 2. Choisir un `slug` (devient l'URL), un `domain` existant et un `order` : **l'ordre est impératif** et commande la page d'accueil, les filtres et les boutons précédent/suivant.
